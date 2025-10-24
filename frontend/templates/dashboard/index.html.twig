@@ -1,0 +1,70 @@
+{% extends 'base.html.twig' %}
+
+{% block title %}Dashboard - Telus ETL{% endblock %}
+
+{% block stylesheets %}
+    {{ parent() }}
+    <style>
+        .dashboard-container {
+            max-width: 800px;
+            margin: 40px auto;
+            padding: 20px;
+        }
+        .user-info {
+            display: flex;
+            align-items: center;
+            margin-bottom: 30px;
+            padding: 20px;
+            background: #f8f9fa;
+            border-radius: 8px;
+        }
+        .user-avatar {
+            width: 60px;
+            height: 60px;
+            border-radius: 50%;
+            margin-right: 20px;
+        }
+        .welcome-text {
+            flex-grow: 1;
+        }
+        .logout-btn {
+            background-color: #dc3545;
+            color: white;
+            padding: 8px 16px;
+            border-radius: 4px;
+            text-decoration: none;
+        }
+        .logout-btn:hover {
+            background-color: #c82333;
+            color: white;
+            text-decoration: none;
+        }
+    </style>
+{% endblock %}
+
+{% block body %}
+    <div class="dashboard-container">
+        <div class="user-info">
+            {% if user is not null %}
+                {% if user.avatar %}
+                    <img src="{{ user.avatar }}" alt="Avatar" class="user-avatar">
+                {% endif %}
+                <div class="welcome-text">
+                    <h2>Bienvenido, {{ user.firstName }} {{ user.lastName }}</h2>
+                    <p>{{ user.email }}</p>
+                </div>
+                <a href="{{ path('app_logout') }}" class="logout-btn">Cerrar Sesión</a>
+            {% else %}
+                <div class="welcome-text">
+                    <h2>No has iniciado sesión</h2>
+                    <p>Por favor, <a href="{{ path('app_login') }}">inicia sesión</a> para continuar.</p>
+                </div>
+            {% endif %}
+        </div>
+
+        <div class="content">
+            <h3>Panel de Control</h3>
+            <p>Aquí irá el contenido del dashboard...</p>
+        </div>
+    </div>
+{% endblock %}

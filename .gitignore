@@ -1,0 +1,66 @@
+# Cache and logs (Symfony2)
+/frontend/app/cache/*
+/frontend/app/logs/*
+!frontend/app/cache/.gitkeep
+!frontend/app/logs/.gitkeep
+
+# Email spool folder
+/frontend/app/spool/*
+
+# Cache, session files and logs (Symfony3)
+/frontend/var/cache/*
+/frontend/var/logs/*
+/frontend/var/sessions/*
+!frontend/var/cache/.gitkeep
+!frontend/var/logs/.gitkeep
+!frontend/var/sessions/.gitkeep
+
+# Logs (Symfony4)
+/frontend/var/log/*
+!frontend/var/log/.gitkeep
+
+# Parameters
+/frontend/app/config/parameters.yml
+/frontend/app/config/parameters.ini
+
+# Managed by Composer
+/frontend/app/bootstrap.php.cache
+/frontend/var/bootstrap.php.cache
+/frontend/bin/*
+!frontend/bin/console
+!frontend/bin/symfony_requirements
+/frontend/vendor/
+
+# Assets and user uploads
+/frontend/web/bundles/
+/frontend/web/uploads/
+
+# PHPUnit
+/frontend/app/phpunit.xml
+/frontend/phpunit.xml
+
+# Build data
+/frontend/build/
+
+# Composer PHAR
+/frontend/composer.phar
+
+# Backup entities generated with doctrine:generate:entities command
+**/Entity/*~
+
+# Embedded web-server pid file
+/.web-server-pid
+
+# Environment variables
+.env.local
+.env.*.local
+
+# IDE specific files
+.idea/
+.vscode/
+*.sublime-workspace
+*.sublime-project
+
+# OS specific files
+.DS_Store
+Thumbs.db

@@ -1,0 +1,56 @@
+{% extends 'base.html.twig' %}
+
+{% block title %}Login - Telus ETL{% endblock %}
+
+{% block stylesheets %}
+    {{ parent() }}
+    <style>
+        .login-container {
+            max-width: 400px;
+            margin: 100px auto;
+            padding: 20px;
+            border: 1px solid #ddd;
+            border-radius: 5px;
+            box-shadow: 0 2px 4px rgba(0,0,0,0.1);
+        }
+        .google-btn {
+            background-color: #4285f4;
+            color: white;
+            padding: 10px 20px;
+            border-radius: 5px;
+            text-decoration: none;
+            display: inline-block;
+            margin-top: 20px;
+        }
+        .google-btn:hover {
+            background-color: #357abd;
+            color: white;
+            text-decoration: none;
+        }
+        .error-message {
+            color: #dc3545;
+            margin-bottom: 15px;
+        }
+    </style>
+{% endblock %}
+
+{% block body %}
+    <div class="container">
+        <div class="login-container">
+            <h2 class="text-center mb-4">Iniciar Sesión</h2>
+
+            {% if error %}
+                <div class="error-message">
+                    {{ error.messageKey|trans(error.messageData, 'security') }}
+                </div>
+            {% endif %}
+
+            <div class="text-center">
+                <p class="mb-3">Inicia sesión con tu cuenta de Google:</p>
+                <a href="{{ path('connect_google_start') }}" class="google-btn">
+                    <i class="fab fa-google mr-2"></i> Continuar con Google
+                </a>
+            </div>
+        </div>
+    </div>
+{% endblock %}

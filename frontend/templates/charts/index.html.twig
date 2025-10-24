@@ -1,0 +1,123 @@
+{% extends 'base.html.twig' %}
+
+{% block title %}Dashboard - Telus ETL{% endblock %}
+
+{% block stylesheets %}
+    {{ parent() }}
+    <style>
+        .chart-container {
+            width: 100%;
+            max-width: 800px;
+            margin: 20px auto;
+            padding: 20px;
+            background-color: white;
+            border-radius: 8px;
+            box-shadow: 0 2px 4px rgba(0,0,0,0.1);
+        }
+        .chart-title {
+            text-align: center;
+            margin-bottom: 20px;
+            color: #333;
+        }
+        .charts-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 20px;
+            padding: 20px;
+        }
+    </style>
+{% endblock %}
+
+{% block javascripts %}
+    {{ parent() }}
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+    <script>
+        document.addEventListener('DOMContentLoaded', function() {
+            fetch('/api/chart-data')
+                .then(response => response.json())
+                .then(data => {
+                    // Gráfica de usuarios por edad
+                    const ageCtx = document.getElementById('ageChart').getContext('2d');
+                    new Chart(ageCtx, {
+                        type: 'bar',
+                        data: {
+                            labels: data.usersByAge.map(item => item.age_group),
+                            datasets: [{
+                                label: 'Usuarios por grupo de edad',
+                                data: data.usersByAge.map(item => item.count),
+                                backgroundColor: 'rgba(54, 162, 235, 0.5)',
+                                borderColor: 'rgba(54, 162, 235, 1)',
+                                borderWidth: 1
+                            }]
+                        },
+                        options: {
+                            responsive: true,
+                            plugins: {
+                                legend: {
+                                    position: 'top',
+                                },
+                                title: {
+                                    display: true,
+                                    text: 'Distribución de usuarios por edad'
+                                }
+                            }
+                        }
+                    });
+
+                    // Gráfica de usuarios por género
+                    const genderCtx = document.getElementById('genderChart').getContext('2d');
+                    new Chart(genderCtx, {
+                        type: 'pie',
+                        data: {
+                            labels: data.usersByGender.map(item => item.gender),
+                            datasets: [{
+                                data: data.usersByGender.map(item => item.count),
+                                backgroundColor: [
+                                    'rgba(255, 99, 132, 0.5)',
+                                    'rgba(54, 162, 235, 0.5)',
+                                    'rgba(255, 206, 86, 0.5)'
+                                ],
+                                borderColor: [
+                                    'rgba(255, 99, 132, 1)',
+                                    'rgba(54, 162, 235, 1)',
+                                    'rgba(255, 206, 86, 1)'
+                                ],
+                                borderWidth: 1
+                            }]
+                        },
+                        options: {
+                            responsive: true,
+                            plugins: {
+                                legend: {
+                                    position: 'top',
+                                },
+                                title: {
+                                    display: true,
+                                    text: 'Distribución de usuarios por género'
+                                }
+                            }
+                        }
+                    });
+                })
+                .catch(error => console.error('Error:', error));
+        });
+    </script>
+{% endblock %}
+
+{% block body %}
+    <div class="container-fluid">
+        <h1 class="mt-4 mb-4 text-center">Dashboard de Visualización</h1>
+        
+        <div class="charts-grid">
+            <div class="chart-container">
+                <h2 class="chart-title">Usuarios por Edad</h2>
+                <canvas id="ageChart"></canvas>
+            </div>
+            
+            <div class="chart-container">
+                <h2 class="chart-title">Usuarios por Género</h2>
+                <canvas id="genderChart"></canvas>
+            </div>
+        </div>
+    </div>
+{% endblock %}
